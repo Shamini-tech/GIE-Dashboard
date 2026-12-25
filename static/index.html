@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rubric Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Rubric Dashboard</h1>
+    <p>Skill scores before and after training (demo data, scale 1 to 5)</p>
+  </header>
+  <main>
+    <div class="controls">
+      <label>Cohort <select id="cohort"></select></label>
+      <label>Student <select id="student"></select></label>
+      <a id="report" class="button" href="#">Download report (CSV)</a>
+    </div>
+    <p id="error" role="alert"></p>
+    <section class="cards">
+      <div><span>Students</span><strong id="students">-</strong></div>
+      <div><span>Average before</span><strong id="before">-</strong></div>
+      <div><span>Average after</span><strong id="after">-</strong></div>
+      <div><span>Average gain</span><strong id="gain">-</strong></div>
+      <div><span>Most improved</span><strong id="most" class="small">-</strong></div>
+      <div><span>Least improved</span><strong id="least" class="small">-</strong></div>
+    </section>
+    <section class="grid">
+      <div class="panel"><h2>Before and after by skill</h2><canvas id="skillChart"></canvas></div>
+      <div class="panel"><h2>Average gain by cohort</h2><canvas id="cohortChart"></canvas></div>
+    </section>
+    <section class="panel">
+      <h2>Students needing support</h2>
+      <p>Final average below 2.5 or average gain below 0.7, for the selected cohort.</p>
+      <table>
+        <thead><tr><th>Student</th><th>Final average</th><th>Average gain</th></tr></thead>
+        <tbody id="support"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="vendor/chart.umd.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
